@@ -494,7 +494,7 @@
   }
 
   const DOWNLOAD_CONFIG = {
-    url: "./downloads/Nana-Modspack-v1.zip",
+    url: "https://github.com/Nanovas/nanovas/releases/download/v1/Nana-Modspack-v1.zip",
     fileName: "Nana-Modspack-v1.zip",
     versionLabel: "v1.1",
     fallbackSize: "192 MB"
