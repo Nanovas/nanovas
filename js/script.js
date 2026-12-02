@@ -492,4 +492,59 @@
       } catch (_) {}
     });
   }
+
+  const DOWNLOAD_CONFIG = {
+    url: "./downloads/Nana-Modspack-v1.zip",
+    fileName: "Nana-Modspack-v1.zip",
+    versionLabel: "v1.1",
+    fallbackSize: "192 MB"
+  };
+
+  const mpDownloadBtn = $("#mp-download-btn");
+  const mpBtnMeta = $("#mp-btn-meta");
+
+  function formatFileSize(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return null;
+    const units = ["B", "KB", "MB", "GB"];
+    const index = Math.min(
+      Math.floor(Math.log(bytes) / Math.log(1024)),
+      units.length - 1
+    );
+    const value = bytes / Math.pow(1024, index);
+    return `${value >= 100 || index === 0 ? Math.round(value) : value.toFixed(1)} ${units[index]}`;
+  }
+
+  async function syncDownloadMetadata() {
+    if (!mpDownloadBtn) return;
+
+    mpDownloadBtn.href = DOWNLOAD_CONFIG.url;
+    mpDownloadBtn.setAttribute("download", DOWNLOAD_CONFIG.fileName);
+
+    let sizeText = DOWNLOAD_CONFIG.fallbackSize;
+
+    try {
+      const response = await fetch(DOWNLOAD_CONFIG.url, { method: "HEAD" });
+      if (response.ok) {
+        const contentLength = Number(response.headers.get("content-length"));
+        const formatted = formatFileSize(contentLength);
+        if (formatted) {
+          sizeText = formatted;
+        }
+      }
+    } catch (_) {
+    }
+
+    if (mpBtnMeta) {
+      mpBtnMeta.textContent = `${DOWNLOAD_CONFIG.versionLabel} · ${sizeText} · Gratis · Descarga directa`;
+    }
+  }
+
+  if (mpDownloadBtn) {
+    syncDownloadMetadata();
+
+    mpDownloadBtn.addEventListener("click", () => {
+      mpDownloadBtn.href = DOWNLOAD_CONFIG.url;
+      mpDownloadBtn.setAttribute("download", DOWNLOAD_CONFIG.fileName);
+    });
+  }
 })();
